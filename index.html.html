@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday OLÚWÁFÚNMILÁYỌ̀</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter', sans-serif; background:#6a0dad; color:black; overflow-x:hidden; }
+
+  /* Overlay */
+  #overlay {
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.85);
+    color:white; font-size:2rem; display:flex;
+    align-items:center; justify-content:center;
+    text-align:center; cursor:pointer; z-index:999;
+    flex-direction:column;
+  }
+
+  .floating-container { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+  .floating { position:absolute; font-size:20px; opacity:0.8; animation: floatUp linear infinite; }
+  @keyframes floatUp { 0% { transform: translateY(100vh) scale(0.5); opacity:0; } 50% { opacity:1; } 100% { transform: translateY(-50vh) scale(1); opacity:0; } }
+
+  section { padding:60px 20px; text-align:center; max-width:900px; margin:auto; position:relative; z-index:1; }
+  h1,h2 { font-family:'Playfair Display', serif; text-align:center; }
+  h1 { font-size:3rem; margin-bottom:10px; }
+  h2 { font-size:2rem; margin-bottom:20px; }
+  p { font-size:1.05rem; line-height:1.6; margin-bottom:20px; }
+
+  .hero { height:100vh; display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; color:black;
+          background: linear-gradient(rgba(255,255,255,0.1), rgba(0,0,0,0.1)), url("image1.jpg") center/cover no-repeat; border-radius:20px; padding:20px; overflow:hidden; }
+
+  .gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:15px; margin-top:30px; }
+  .gallery img { width:100%; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.2); }
+
+  .reasons { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:20px; margin-top:30px; }
+  .reason { background:#fff0f0; color:black; padding:20px; border-radius:15px; box-shadow:0 10px 20px rgba(0,0,0,0.15); font-weight:600; }
+
+  .video-container video { width:100%; max-width:700px; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.2); margin-top:20px; }
+
+  #loveNote { font-size:1.1rem; min-height:120px; white-space:pre-line; text-align:center; }
+
+  footer { text-align:center; padding:50px 20px; font-size:0.9rem; }
+</style>
+</head>
+<body>
+
+<!-- Overlay -->
+<div id="overlay">
+  <div>🎉 Happy Birthday OLÚWÁFÚNMILÁYỌ̀ 🎉</div>
+  <div style="margin-top:20px; font-size:1.2rem;">Tap anywhere to open your birthday gift ❤️</div>
+</div>
+
+<div class="floating-container" id="floatingContainer"></div>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+  <source src="raindance.mp3" type="audio/mpeg">
+</audio>
+
+<!-- VIDEO -->
+<video id="displayVideo" loop muted playsinline style="width:100%; max-width:700px; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.2); display:none;">
+  <source src="lovevideo.mp4" type="video/mp4">
+</video>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Happy Birthday OLÚWÁFÚNMILÁYỌ̀ ❤️</h1>
+  <h2>20th December  Your Special Day</h2>
+  <p>Every day with you is magic. Today is just extra ✨</p>
+</section>
+
+<!-- LOVE NOTE WITH TYPING -->
+<section>
+  <h2>My Love Note to You ❤️</h2>
+  <p id="loveNote"></p>
+</section>
+
+<!-- GALLERY -->
+<section>
+  <h2>Moments We Treasure</h2>
+  <div class="gallery">
+    <img src="image2.jpg">
+    <img src="image3.jpg">
+    <img src="image4.jpg">
+    <img src="image5.jpg">
+  </div>
+</section>
+
+<!-- REASONS -->
+<section>
+  <h2>Why I Love You ❤️</h2>
+  <div class="reasons">
+    <div class="reason">Your heart</div>
+    <div class="reason">Your smile</div>
+    <div class="reason">Your warmth</div>
+    <div class="reason">Your kindness</div>
+    <div class="reason">Your love for me</div>
+    <div class="reason">Everything about you</div>
+  </div>
+</section>
+
+<!-- PRAYER -->
+<section>
+  <h2>Birthday Wish</h2>
+  <p>
+    I pray life meets you gently, your dreams unfold beautifully,<br>
+    and that love surrounds you today and always ❤️.
+  </p>
+</section>
+
+<footer>
+  This page is just a tiny mirror of how much I love you ❤️
+</footer>
+
+<script>
+const audio = document.getElementById("music");
+const floatingContainer = document.getElementById("floatingContainer");
+const video = document.getElementById("displayVideo");
+const overlay = document.getElementById("overlay");
+const loveNoteEl = document.getElementById("loveNote");
+
+// The love note text
+const loveNoteText = `My dearest OLÚWÁFÚNMILÁYỌ̀,
+You are my joy, my calm, my light.
+Loving you has made my life softer, happier, and complete.
+I cherish every moment we share, every smile, every laugh.
+Today, I celebrate YOU, the most beautiful soul I know ❤️.`;
+
+// Typing effect
+function typeLoveNote(text, element, speed=50) {
+  let i = 0;
+  function type() {
+    if (i < text.length) {
+      element.textContent += text.charAt(i);
+      i++;
+      setTimeout(type, speed);
+    }
+  }
+  type();
+}
+
+// Start everything on overlay tap
+overlay.addEventListener('click', () => {
+  overlay.style.display = 'none';
+  audio.play().catch(()=>alert("Tap again to play music"));
+  video.style.display = "block";
+  video.play().catch(()=>console.log("Video blocked"));
+  createFloating(50);
+  typeLoveNote(loveNoteText, loveNoteEl, 40);
+});
+
+// Floating hearts & stars
+function createFloating(num){
+  for(let i=0;i<num;i++){
+    let el = document.createElement("div");
+    el.className = "floating";
+    el.innerHTML = (Math.random()>0.5)?"❤️":"✨";
+    el.style.left = Math.random()*100 + "vw";
+    el.style.fontSize = (10 + Math.random()*20) + "px";
+    el.style.animationDuration = (5 + Math.random()*15) + "s";
+    floatingContainer.appendChild(el);
+  }
+}
+</script>
+
+</body>
+</html>
